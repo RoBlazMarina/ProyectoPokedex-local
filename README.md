@@ -1,27 +1,43 @@
-📘 README — Proyecto Pokedex en BD Local
-Autoría: Marina Rodríguez y Mariana Nieto
 
-🧩 Descripción General
-Este proyecto es una aplicación de escritorio en Java (Swing) que permite gestionar una Pokédex almacenada en una base de datos Oracle.
-Incluye:
+**Authors:** Marina Rodríguez and Mariana Nieto
 
-Inicio de sesión con usuario SQL
+> 🌐 **Language note:** class, method and package names in the source code are written in **Spanish** (e.g. `Métodos`, `pagina_1`). This README is in English for documentation purposes only.
 
-Menú principal
+---
 
-Búsqueda avanzada de Pokémon
+## 📑 Table of Contents
 
-Modificación y eliminación
+- [General Description](#-general-description)
+- [Project Architecture](#-project-architecture)
+- [Application Flow](#-application-flow)
+- [Oracle Database](#-oracle-database)
+- [Key Technical Features](#-key-technical-features)
+- [User Interface](#-user-interface)
+- [How to Run](#-how-to-run)
+- [Requirements](#-requirements)
+- [Future Improvements](#-future-improvements)
 
-Registro de nuevos Pokémon
+---
 
-Conexión directa a Oracle mediante JDBC
+## 🧩 General Description
 
-Interfaz gráfica completa con varias ventanas
+This project is a **Java (Swing) desktop application** for managing a Pokédex stored in an **Oracle database**.
 
-El objetivo es ofrecer una herramienta sencilla, visual y funcional para interactuar con la base de datos sin necesidad de usar SQL Developer.
+It includes:
 
-🏗️ Arquitectura del Proyecto
+- Login with an SQL user
+- Main menu
+- Advanced Pokémon search
+- Editing and deleting Pokémon
+- Registration of new Pokémon
+- Direct connection to Oracle through JDBC
+- Full graphical interface with several windows
+
+The goal is to offer a simple, visual and functional tool to interact with the database without having to use SQL Developer.
+
+## 🏗️ Project Architecture
+
+```
 src/
  ├── App/
  │    └── Métodos.java
@@ -33,163 +49,137 @@ src/
       ├── pagina_3.java
       ├── pagina_4.java
       ├── pagina_6.java
-App.Métodos
-Contiene toda la lógica de negocio:
+```
 
-Conexión y desconexión
+### `App.Métodos`
 
-Añadir Pokémon
+Contains all the business logic:
 
-Buscar Pokémon
+- Connecting and disconnecting
+- Adding a Pokémon
+- Searching for Pokémon
+- Modifying a Pokémon
+- Deleting a Pokémon
+- Displaying results
 
-Modificar Pokémon
+### `Conexion.ConexionMySQL`
 
-Eliminar Pokémon
+Class in charge of:
 
-Mostrar resultados
+- Registering the Oracle driver
+- Creating the JDBC connection
+- Running `SELECT` queries
+- Running `INSERT` / `UPDATE` / `DELETE` statements
 
-Conexion.ConexionMySQL
-Clase encargada de:
+### `pokemon` package
 
-Registrar el driver Oracle
+Contains all the Swing windows:
 
-Crear la conexión JDBC
+| Class | Purpose |
+|-------|---------|
+| `pagina_1` | Login |
+| `pagina_2` | Main menu |
+| `pagina_3` | Search |
+| `pagina_4` | Modify / Delete |
+| `pagina_6` | Create Pokémon |
 
-Ejecutar SELECT
+## 🖥️ Application Flow
 
-Ejecutar INSERT / UPDATE / DELETE
+**`pagina_1`**
+The user enters their SQL username and the app tries to connect to Oracle.
 
-Paquete pokemon
-Contiene todas las ventanas Swing:
+**`pagina_2`**
+Main menu with three options:
 
-pagina_1 → Login
+1. Search Pokémon
+2. Modify / Delete
+3. Create Pokémon
 
-pagina_2 → Menú principal
+**`pagina_3`**
+Search screen with filters by:
 
-pagina_3 → Buscador
+- Name
+- Type
+- ID
 
-pagina_4 → Modificar / Eliminar
+Results are shown in a scrollable `JTextArea`.
 
-pagina_6 → Crear Pokémon
+**`pagina_4`**
+Allows the user to:
 
-🖥️ Flujo de la Aplicación
-pagina_1  
-El usuario introduce su usuario SQL y se intenta conectar a Oracle.
+- Modify a Pokémon's name
+- Delete a Pokémon (with confirmation)
 
-pagina_2  
-Menú principal con tres opciones:
+**`pagina_6`**
+Full form to register a Pokémon:
 
-Buscar Pokémon
+- Stats
+- Types
+- Optional second type
+- Centered and formatted type cheat sheet
 
-Modificar / Eliminar
+## 🗄️ Oracle Database
 
-Crear Pokémon
+The project works with the following tables:
 
-pagina_3  
-Buscador con filtros por:
+- `pokemon`
+- `poke_type`
+- `TYPE`
 
-Nombre
+The connection is made through:
 
-Tipo
-
-ID
-Muestra resultados en un JTextArea con scroll.
-
-pagina_4  
-Permite:
-
-Modificar el nombre de un Pokémon
-
-Eliminar un Pokémon (con confirmación)
-
-pagina_6  
-Formulario completo para registrar un Pokémon:
-
-Stats
-
-Tipos
-
-Doble tipo opcional
-
-Chuleta de tipos centrada y formateada
-
-🗄️ Base de Datos Oracle
-El proyecto trabaja con las tablas:
-
-pokemon
-
-poke_type
-
-TYPE
-
-La conexión se realiza mediante:
+```
 jdbc:oracle:thin:@localhost:1521/XEPDB1
+```
 
-El usuario se introduce en la primera ventana.
+The user is entered in the first window.
 
-🔧 Funcionalidades Técnicas Destacadas
-Uso de JDBC para Oracle
+## 🔧 Key Technical Features
 
-Ventanas Swing con layout absoluto
+- JDBC for Oracle
+- Swing windows with absolute layout
+- Threads to avoid freezing the interface during searches
+- `StringBuilder` to format results
+- Exception handling and error messages
+- Clear separation between:
+  - **Logic** (`Métodos`)
+  - **Connection** (`ConexionMySQL`)
+  - **Interface** (the `pagina_*` windows)
 
-Uso de hilos para evitar congelar la interfaz durante búsquedas
+## 🎨 User Interface
 
-StringBuilder para formatear resultados
+- Clean and organized windows
+- Large, centered buttons
+- Pokémon-themed colors
+- Type cheat sheet in a monospaced font
+- Scrolling for results
+- Pop-up messages (`JOptionPane`)
 
-Manejo de excepciones y mensajes de error
+## 🚀 How to Run
 
-Separación clara entre:
-
-Lógica (Métodos)
-
-Conexión (ConexionMySQL)
-
-Interfaz (páginas)
-
-🎨 Interfaz de Usuario
-Ventanas limpias y organizadas
-
-Botones grandes y centrados
-
-Colores temáticos Pokémon
-
-Chuleta de tipos con fuente monoespaciada
-
-Scroll para resultados
-
-Mensajes emergentes (JOptionPane)
-
-🚀 Ejecución
-1. Abrir el proyecto en Eclipse o IntelliJ
-
-2. Asegurar que ojdbc17.jar está añadido al Build Path
-
-3. Iniciar la aplicación ejecutando:
+1. Open the project in Eclipse or IntelliJ.
+2. Make sure `ojdbc17.jar` is added to the Build Path.
+3. Start the application by running:
+   ```java
    pagina_1.main()
-4. Introducir usuario SQL válido
+   ```
+4. Enter a valid SQL user.
+5. Navigate through the menu.
 
-5. Navegar por el menú
+## 🛡️ Requirements
 
-🛡️ Requisitos
-Java 17+
+- Java 17+
+- Oracle Database XE / 21c
+- JDBC driver `ojdbc17.jar`
+- XAMPP is **not** needed (the project uses Oracle, not MySQL)
 
-Oracle Database XE / 21c
+## 📌 Future Improvements
 
-Driver JDBC ojdbc17.jar
+- Advanced field validation
+- Display Pokémon sprites
+- Export results to CSV
+- Add pagination to the search
+- Implement a role system
+- Expand the database
+- Move the database to the cloud
 
-XAMPP no es necesario (el proyecto usa Oracle, no MySQL)
-
-📌 Mejoras Futuras
-Validación avanzada de campos
-
-Mostrar sprites de Pokémon
-
-Exportar resultados a CSV
-
-Añadir paginación en la búsqueda
-
-Implementar un sistema de roles
-
-Ampliación de la BD
-
-Implementación de BD en la nube.
