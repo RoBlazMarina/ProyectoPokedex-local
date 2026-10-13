@@ -1,3 +1,8 @@
+# 🔴 PROG-PokedexJava
+ 
+**Pokédex Project on a Local Database**
+ 
+A Java desktop application to manage a Pokédex stored in an Oracle database, with a graphical interface built with Swing.
 
 **Authors:** Marina Rodríguez and Mariana Nieto
 
